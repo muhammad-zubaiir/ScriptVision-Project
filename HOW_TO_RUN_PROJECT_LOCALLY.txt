@@ -1,0 +1,24 @@
+SCRIPTVISION — RUN LOCALLY (WINDOWS)
+
+Open two PowerShell windows. These commands assume the project folder is D:\ScriptVision-final.
+
+FIRST RUN ONLY — install packages
+From the project root:
+  cd D:\ScriptVision-final
+  npm --prefix backend install
+  npm --prefix frontend install
+
+TERMINAL 1 — frontend and backend
+  cd D:\ScriptVision-final
+  npm.cmd run dev
+
+TERMINAL 2 — Agnes image worker
+  cd D:\ScriptVision-final\backend
+  npm.cmd run worker:images
+
+Keep both windows open. Open the app at:
+  http://127.0.0.1:5173/
+
+Stop each process with Ctrl+C in its PowerShell window.
+
+Configuration note: the backend needs its local environment configuration for MongoDB, Groq, Agnes and Cloudinary. Private .env.local files and API keys are excluded from GitHub. If the image worker is already enabled inside the backend configuration, do not start the separate worker command as well.
