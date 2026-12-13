@@ -1,0 +1,588 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --------------------------------------------------------------------
+% Page layout, typography and document structure
+% --------------------------------------------------------------------
+\usepackage[a4paper,margin=1in,headheight=16pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{bookmark}
+
+% --------------------------------------------------------------------
+% Report colour palette
+% --------------------------------------------------------------------
+\definecolor{navy}{HTML}{14243A}
+\definecolor{gold}{HTML}{C59A3A}
+\definecolor{pale}{HTML}{F2F5F9}
+\definecolor{ink}{HTML}{283348}
+\definecolor{muted}{HTML}{657286}
+
+% --------------------------------------------------------------------
+% Hyperlinks and paragraph settings
+% --------------------------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  pdftitle={ScriptVision: AI-Powered Script-to-Image Storyboard Generator},
+  pdfauthor={Muhammad Zubair and Project Team},
+  pdfsubject={BS Computer Science Project Report}
+}
+\setstretch{1.20}
+\setlength{\parskip}{3.5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Table of Contents}
+\setlength{\cftbeforechapskip}{2pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftaftertoctitleskip}{8pt}
+\renewcommand{\cftchapfont}{\small\bfseries}
+\renewcommand{\cftsecfont}{\small}
+\renewcommand{\cftchappagefont}{\small\bfseries}
+\renewcommand{\cftsecpagefont}{\small}
+
+% --------------------------------------------------------------------
+% Headings, captions, lists and tables
+% --------------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\bfseries\color{navy}\Huge}
+  {\chaptername\ \thechapter}
+  {7pt}
+  {\Huge}
+  [\vspace{5pt}\color{gold}\titlerule]
+\titlespacing*{\chapter}{0pt}{-12pt}{22pt}
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{ink}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{ink}}
+  {\thesubsubsection}{0.7em}{}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=centering,
+  singlelinecheck=false
+}
+\setlist{
+  itemsep=3pt,
+  topsep=4pt,
+  parsep=1pt,
+  leftmargin=1.6em
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% --------------------------------------------------------------------
+% Running headers and footers
+% --------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\textcolor{navy}{ScriptVision}}
+\fancyhead[R]{\small\textcolor{muted}{\nouppercase{\rightmark}}}
+\fancyfoot[C]{\small\textcolor{navy}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markright{#1}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\small\scshape\textcolor{navy}{ScriptVision}}
+  \fancyhead[R]{\small\textcolor{muted}{\nouppercase{\rightmark}}}
+  \fancyfoot[C]{\small\textcolor{navy}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% --------------------------------------------------------------------
+% Editable report details
+% Confirm the supervisor's name and student IDs before final submission.
+% --------------------------------------------------------------------
+\newcommand{\reporttitle}{ScriptVision}
+\newcommand{\reportsubtitle}{AI-Powered Script-to-Image\\Storyboard Generator}
+\newcommand{\supervisorname}{Sir Safi Ullah}
+\newcommand{\submissiondate}{7 December 2026}
+
+\begin{document}
+
+% ====================================================================
+% TITLE PAGE
+% ====================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.20cm}
+{\Large\bfseries\color{navy} UNIVERSITY OF LAYYAH\par}
+\vspace{0.08cm}
+{\normalsize Department of Computer Science\par}
+
+\vspace{0.20cm}
+% Upload the official logo as assets/university-logo.png to replace this placeholder.
+\IfFileExists{assets/university-logo.png}{
+  \includegraphics[width=1.55cm,height=1.55cm,keepaspectratio]{assets/university-logo.png}\par
+}{
+  \begingroup
+  \setlength{\fboxsep}{3pt}
+  \fcolorbox{gold}{white}{%
+    \parbox[c][1.25cm][c]{1.90cm}{%
+      \centering\tiny\bfseries\color{muted}
+      UNIVERSITY\\[-1pt]LOGO
+    }%
+  }\par
+  \endgroup
+}
+
+\vspace{0.28cm}
+{\color{gold}\rule{0.78\textwidth}{1.2pt}\par}
+\vspace{0.30cm}
+{\fontsize{28}{32}\selectfont\bfseries\color{navy}\reporttitle\par}
+\vspace{0.14cm}
+{\fontsize{17}{21}\selectfont\bfseries\color{ink}\reportsubtitle\par}
+\vspace{0.20cm}
+{\normalsize\itshape Project Report\par}
+\vspace{0.28cm}
+{\color{gold}\rule{0.78\textwidth}{1.2pt}\par}
+
+\vspace{0.32cm}
+{\small Submitted in partial fulfilment of the requirements for the degree of\par}
+\vspace{0.08cm}
+{\large\bfseries Bachelor of Science in Computer Science (BSCS)\par}
+
+\vspace{0.28cm}
+{\normalsize\bfseries Submitted by\par}
+\vspace{0.08cm}
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ll@{}}
+Muhammad Zubair & \texttt{21i-202-29}\\
+Muhammad Rayyan & \texttt{BSCSM-A-24-61}\\
+Malik Abu Zararah & \texttt{BSCSM-A-24-17}\\
+Muskan Zahra & \texttt{BSCSM-A-24-56}\\
+\end{tabular}\par
+}
+
+\vspace{0.22cm}
+{\normalsize\bfseries Submitted to\par}
+\vspace{0.04cm}
+{\normalsize\supervisorname\par}
+{\small Department of Computer Science\par}
+
+\vfill
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{\hspace{0.75cm}}ll@{}}
+\textbf{Course} & Web Technologies & \textbf{Semester} & 5th Semester\\
+\textbf{Academic Session} & 2024--2028 & \textbf{Submission Date} & \submissiondate
+\end{tabular}\par
+}
+\vspace{0.18cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% ====================================================================
+% FRONT MATTER
+% ====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+This is to certify that the project report entitled
+\textit{ScriptVision: AI-Powered Script-to-Image Storyboard Generator},
+submitted by the students named on the title page, has been prepared as an
+academic project under the supervision of \supervisorname, Department of
+Computer Science, University of Layyah. The work presented in this report
+describes the design and implementation of the project to the best of the
+team's knowledge and is submitted for academic evaluation.
+
+\vspace{1.25cm}
+\noindent
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{5.0cm}{0.4pt}\\[0.15cm]
+Supervisor's Signature\\[0.15cm]
+Date: \rule{2.8cm}{0.4pt}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\rule{5.0cm}{0.4pt}\\[0.15cm]
+Head of Department /\\Authorized Signature\\[0.15cm]
+Date: \rule{2.8cm}{0.4pt}
+\end{minipage}
+
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+We hereby declare that this report, entitled
+\textit{ScriptVision: AI-Powered Script-to-Image Storyboard Generator}, has
+been prepared by our project team as part of our academic work in the
+Department of Computer Science, University of Layyah. To the best of our
+knowledge, the report accurately describes the work completed by the team.
+All external sources, tools and materials referred to in this report have
+been acknowledged where applicable. We understand that the report may be
+reviewed by the department for academic evaluation.
+
+\vspace{0.8cm}
+\begin{longtable}{@{}L{5.4cm}L{4.0cm}L{3.4cm}@{}}
+\textbf{Team Member} & \textbf{Signature} & \textbf{Date}\\[0.2cm]
+Muhammad Rayyan & \rule{3.5cm}{0.4pt} & \rule{2.8cm}{0.4pt}\\[0.35cm]
+Muhammad Zubair & \rule{3.5cm}{0.4pt} & \rule{2.8cm}{0.4pt}\\[0.35cm]
+Malik Abu Zararah & \rule{3.5cm}{0.4pt} & \rule{2.8cm}{0.4pt}\\[0.35cm]
+Muskan Zahra & \rule{3.5cm}{0.4pt} & \rule{2.8cm}{0.4pt}\\
+\end{longtable}
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+First and foremost, we thank Allah Almighty for granting us the strength,
+patience and opportunity to complete this project. We sincerely appreciate
+the guidance and feedback provided by our supervisor, \supervisorname,
+throughout the development of ScriptVision. We are also grateful to the
+Department of Computer Science, University of Layyah, for providing the
+academic environment and resources that supported this work. Finally, we
+thank all project team members for their cooperation, effort and
+contributions at different stages of the project.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+ScriptVision is a web-based academic prototype that converts a written
+script into an editable, image-based storyboard. It brings scene analysis,
+prompt preparation, image generation and cloud asset storage into a single
+workflow. Users can create a project, submit a script, select a visual style
+and aspect ratio, and choose automatic scene selection or a manual scene
+count. A React frontend communicates with a Node.js and Express backend,
+which manages authentication, project data and durable generation jobs.
+A Groq-powered analysis worker produces numbered scene descriptions and
+image prompts that users can review and edit before image generation. An
+image worker sends approved prompts to Agnes AI, uploads returned image
+files to Cloudinary and records asset references in MongoDB. The application
+also supports saved projects, scene-level regeneration and image downloads.
+Automated offline tests and controlled provider checks have been conducted;
+however, a complete live end-to-end acceptance test using the same
+script-generated prompt remains outstanding. The project demonstrates an
+integrated workflow for storyboard preparation while retaining limitations
+related to provider variability and visual consistency across generated
+characters.
+
+\vspace{0.35cm}
+\noindent\textbf{Keywords:} ScriptVision, storyboard generation, scene
+analysis, image generation, large language model, cloud storage, web
+application.
+
+\clearpage
+\begingroup
+\small
+\setstretch{1.0}
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Introduction}
+\section{Project Overview}
+A storyboard is a sequence of visual panels representing the progression of a script. Producing one manually requires a creator to interpret the narrative, identify scenes, write image prompts, generate images and organize the results. ScriptVision brings these steps into one web workflow. The application is intended for users who need a visual planning aid before producing narrative media.
+\section{Background and Motivation}
+General-purpose image generation tools can produce images from text but require the user to prepare a prompt for each image. Storyboard drawing tools provide panel organization but may require manual illustration or assembly. ScriptVision focuses on the transition from a complete script to an editable sequence of visual scenes, reducing repetitive prompt preparation and file organization. The project is developed as a university academic implementation and is not presented as a production SaaS service.
+\section{Problem Statement}
+Preparing a storyboard can require separate tools for scene breakdown, prompt writing, image generation, file storage and panel assembly. This fragmented workflow takes time and requires prompt-writing experience. ScriptVision combines these steps in one web application.
+\section{Objectives}
+\begin{enumerate}
+\item Build a web application that turns scripts into numbered, editable storyboard scenes.
+\item Use an LLM service to analyze scripts and generate useful image prompts.
+\item Generate scene images using an image-generation service and store the originals in cloud storage.
+\item Let authenticated users manage private projects, review scenes, edit prompts, regenerate a selected image and download results.
+\item Persist jobs and successful scene/image checkpoints so long tasks can report progress and recover safely.
+\item Validate provider outputs and preserve user edits and successful images during failures or retries.
+\end{enumerate}
+\section{Scope}
+The current implementation supports script-to-image storyboards, authentication, project persistence, Auto Scenes and manual 1--50 scenes, visual style and aspect ratio choices, description review, prompt editing, image generation, selected-scene regeneration, downloads, manual retry of failed scene analysis and lightweight optional character identity metadata. Version 1 does not implement video generation, voice-over, payments or team collaboration. The approved UI uses description-only Scene Review and an AI Image Prompt-only scene editor, even though older proposal text mentioned per-scene characters, location and mood fields. Automatic long-window background retries were deliberately removed in favour of visible partial results and user-initiated \textit{Retry Failed Scenes}.
+\chapter{Literature Review and Existing Systems}
+The project proposal considers three related categories: text-to-image services, desktop storyboard software and browser-based storyboard platforms. A general text-to-image service can create an image from a prompt, but it does not necessarily provide script segmentation, scene management or persistent project workflows. Desktop tools such as Storyboarder focus on drawing and arranging boards, while online platforms such as Storyboard That provide drag-and-drop scene composition. Boords combines script, storyboard and review workflows for pre-production teams. These products provide useful points of comparison; ScriptVision is a smaller academic prototype focused on the script-to-scenes-to-generated-images workflow \cite{wonderunit_storyboarder,storyboardthat,boords}.
+\begin{table}[H]\centering\small
+\caption{High-level comparison recorded in the project proposal}\label{tab:comparison}
+\begin{tabularx}{\textwidth}{lYYY}\toprule
+System & Script scene splitting & Generated images & Role in comparison\\\midrule
+General text-to-image services & Not primary function & Yes & Generate from a user prompt\\
+Storyboarder & No & No & Manual storyboard drawing\\
+Storyboard That & No & No & Drag-and-drop scene composition\\
+Boords & Yes & Yes & Commercial storyboard workflow\\
+ScriptVision & Yes & Yes & University project, script-to-storyboard workflow\\\bottomrule
+\end{tabularx}
+\end{table}
+This comparison is descriptive and based on the proposal's September 2026 review. Product features may change over time. 
+\chapter{Proposed System and Requirements}
+\section{Functional Requirements}
+\begin{longtable}{L{1.4cm}L{3.9cm}L{9.2cm}}
+\caption{Functional requirements and implementation status}\label{tab:fr}\\\toprule ID & Requirement & Implementation status\\\midrule\endfirsthead
+\toprule ID & Requirement & Implementation status\\\midrule\endhead
+FR-01 & User registration and login & Implemented with password hashing and JWT-based sessions; Google sign-in integration is present in the frontend and backend code.\\
+FR-02 & Create and manage projects & Implemented through owner-scoped project APIs and persistent MongoDB models.\\
+FR-03 & Submit a script and generation settings & Implemented. Auto or manual scene count, visual style and aspect ratio are validated.\\
+FR-04 & Analyze script into scenes & Implemented using a durable job and Groq worker, with bounded recovery and checkpoints.\\
+FR-05 & Review and edit scene descriptions & Implemented. The Scene Review interface exposes description editing.\\
+FR-06 & Generate scene images & Implemented through the Agnes image worker and Cloudinary upload integration. Real provider success has been observed separately, but a complete real end-to-end run remains unverified.\\
+FR-07 & Edit an image prompt & Implemented in the scene editor, which submits the latest prompt before regeneration.\\
+FR-08 & Regenerate one selected image & Implemented. Existing image is retained until replacement succeeds.\\
+FR-09 & Retry failed analysis scenes & Implemented as a manual, missing-scene retry workflow.\\
+FR-10 & Download storyboard images & Implemented in frontend download services; browser and remote image CORS behavior should be checked in the deployment environment.\\
+FR-11 & Resume saved work & Implemented through project/workspace persistence and resume endpoints.\\\bottomrule
+\end{longtable}
+\section{Non-Functional Requirements}
+\begin{itemize}
+\item \textbf{Security:} secrets remain server-side; authenticated records are owner-scoped; passwords are hashed; scripts are encrypted before persistence.
+\item \textbf{Reliability:} long operations use durable jobs, worker leases, heartbeats, cancellation, guarded callbacks and scene/image checkpoints.
+\item \textbf{Data integrity:} scene numbers and requested manual count are validated; replacement images are committed only after generation and upload succeed.
+\item \textbf{Usability:} users can inspect/edit descriptions and prompts and see actual job status. Interface styling is retained across screens.
+\item \textbf{Maintainability:} integration logic is organized in services, workers, controllers, models and frontend API services.
+\item \textbf{Portability:} frontend and backend are separate packages and can be started together in local development.
+\end{itemize}
+\section{Limitations}
+The project has no measured latency, throughput or cost targets. Results depend on provider availability, quotas and network access. Text-based identity details can improve consistency but cannot guarantee identical faces. Production deployment and a full live end-to-end acceptance test remain unverified.
+\chapter{Technologies and Architecture}
+\section{Technology Stack}
+\begin{table}[H]\centering\small
+\caption{Technologies used in the current implementation}\label{tab:stack}
+\begin{tabularx}{\textwidth}{lY}\toprule
+Area & Technology and purpose\\\midrule
+Frontend & React 19, React Router 7 and Vite 8; Bootstrap 5 and Bootstrap Icons; CSS modules/styles \cite{react_docs}.\\
+Backend & Node.js 24 development runtime, Express 5 REST API and native Fetch for provider calls \cite{express_docs}.\\
+Persistence & MongoDB with Mongoose 9; User, Project, Scene, Workspace and Job models \cite{mongodb_docs}.\\
+Authentication & bcryptjs password hashing, JWT, Google OAuth verification using Google Auth Library.\\
+Script analysis & Groq chat-completion compatible API; default source model setting is \texttt{openai/gpt-oss-20b}, overrideable by server environment \cite{groq_docs}.\\
+Image generation & Agnes AI endpoint and model \texttt{agnes-image-2.5-flash}.\\
+Asset storage & Cloudinary signed upload; secure HTTPS URL and asset metadata saved in MongoDB \cite{cloudinary_docs}.\\
+Testing/build & Node test runner, Supertest, MongoMemoryReplSet, ESLint 10 and Vite production build.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Exact package versions are managed through the repository manifests and lockfiles.
+\clearpage
+\section{System Architecture}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Latex,
+  service/.style={
+    draw=navy, rounded corners=3pt, fill=pale,
+    text width=3.0cm, minimum height=0.92cm,
+    align=center, inner sep=5pt
+  },
+  core/.style={service, fill=navy, text=white},
+  store/.style={service, fill=white, draw=gold},
+  external/.style={service, fill=white, draw=gold},
+  flow/.style={-{Latex[length=2mm]}, thick, draw=navy},
+  exchange/.style={<->, thick, draw=navy}
+]
+\node[service] (user) at (0,3.15) {User};
+\node[service] (frontend) at (4,3.15) {React Frontend};
+\node[core] (api) at (8,3.15) {Express REST API\\Authentication and validation};
+
+\node[store] (database) at (8,0.45) {MongoDB\\Users, Projects, Scenes and Jobs};
+\node[core] (workers) at (4,0.45) {Node.js Workers\\Analysis and image jobs};
+
+\node[external] (groq) at (0,-2.25) {Groq API\\Scene planning and prompts};
+\node[external] (agnes) at (4,-2.25) {Agnes AI\\Image generation};
+\node[store] (cloudinary) at (8,-2.25) {Cloudinary\\Image storage};
+
+\draw[flow] (user.east) -- (frontend.west);
+\draw[flow] (frontend.east) -- (api.west);
+\draw[exchange] (api.south) -- (database.north);
+\draw[exchange] (database.west) -- (workers.east);
+\draw[exchange] (workers.south west) -- (groq.north east);
+\draw[exchange] (workers.south) -- (agnes.north);
+\draw[flow] (workers.south east) -- (cloudinary.north west);
+\end{tikzpicture}
+\caption{ScriptVision architecture. The API manages user requests and persistent data, while background workers coordinate AI services and cloud asset storage.}
+\label{fig:arch}
+\end{figure}
+\section{User Workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Latex,
+  flowbox/.style={
+    draw=navy, rounded corners=3pt, fill=pale,
+    text width=3.15cm, minimum height=1.05cm,
+    align=center, inner sep=5pt
+  },
+  flow/.style={-{Latex[length=2mm]}, thick, draw=navy}
+]
+\node[flowbox] (signin) at (0,1.55) {1. Register or\\sign in};
+\node[flowbox] (project) at (4,1.55) {2. Create project\\and add script};
+\node[flowbox] (analysis) at (8,1.55) {3. Analyze script\\with Groq};
+
+\node[flowbox] (review) at (8,-1.25) {4. Review and edit\\numbered scenes};
+\node[flowbox] (generate) at (4,-1.25) {5. Generate images\\save to Cloudinary};
+\node[flowbox] (storyboard) at (0,-1.25) {6. Storyboard\\view or download\\regenerate one scene};
+
+\draw[flow] (signin.east) -- (project.west);
+\draw[flow] (project.east) -- (analysis.west);
+\draw[flow] (analysis.south) -- (review.north);
+\draw[flow] (review.west) -- (generate.east);
+\draw[flow] (generate.west) -- (storyboard.east);
+\end{tikzpicture}
+\caption{Main user workflow. Scene descriptions and prompts can be reviewed before image generation; individual scenes can later be regenerated.}
+\label{fig:workflow}
+\end{figure}
+\section{Processing Workflow}
+The process begins when an authenticated user submits a script and generation settings. The backend creates a persistent job, and the analysis worker uses Groq to prepare numbered scenes and image prompts. Users can review the results, edit scene descriptions and retry missing scenes. For approved scenes, the image worker prepares the final prompt, requests an image from Agnes AI, validates the returned file and uploads it to Cloudinary. Image references and job status are saved in MongoDB, allowing users to view the storyboard, download images and regenerate an individual scene.
+
+\chapter{Database and API Design}
+\section{Database Models}
+\begin{table}[H]\centering\small
+\caption{MongoDB models and responsibilities}\label{tab:models}
+\begin{tabularx}{\textwidth}{lY}\toprule
+Model / collection & Stored information and role\\\midrule
+User & Account identity, password hash or provider identity, role/settings and token version.\\
+Project & Owner, title/options, encrypted source script and generation snapshot/metadata.\\
+Scene & Number, description, prompt, generation status, image URL/assets and image history. Older documents may include legacy scene fields.\\
+Workspace & Owner's editable draft/current generation session and revision state.\\
+Job & Durable queue state, type, payload, claim/lease, progress, retry count and safe error information.\\\bottomrule
+\end{tabularx}
+\end{table}
+The main data relationships are maintained through MongoDB document references and application logic: users own their projects and workspaces, projects contain ordered scene records, and durable jobs track asynchronous analysis or image-generation work. The application uses MongoDB collections rather than a relational database schema.
+Scene records use a simplified active structure centred on scene number, description, image prompt and image metadata. Character identities and optional scene bindings are stored inside existing generation metadata rather than a separate required Character collection. Existing projects remain readable through normalization/adapters. No destructive historical data cleanup is required for the current design.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Latex,
+  entity/.style={draw=navy,rounded corners=3pt,fill=pale,text width=2.65cm,minimum height=1.15cm,align=center,inner sep=5pt},
+  relation/.style={-{Latex[length=2mm]},thick,draw=navy}
+]
+\node[entity] (user) at (0,2.4) {\textbf{User}\\account and access data};
+\node[entity] (project) at (4.2,2.4) {\textbf{Project}\\script and generation settings};
+\node[entity] (scene) at (8.4,2.4) {\textbf{Scene}\\description, prompt and image history};
+\node[entity] (workspace) at (2.1,0) {\textbf{Workspace}\\draft and active session};
+\node[entity] (job) at (6.3,0) {\textbf{Job}\\type, status and progress};
+\draw[relation] (user.east) -- node[above]{owns} (project.west);
+\draw[relation] (project.east) -- node[above]{contains} (scene.west);
+\draw[relation] (user.south east) -- node[above,sloped]{has} (workspace.north west);
+\draw[relation] (project.south east) -- node[above,sloped]{tracks work} (job.north west);
+\end{tikzpicture}
+\caption{Logical MongoDB relationships. Models use document references and application logic rather than relational foreign keys.}
+\label{fig:database}
+\end{figure}
+\section{API Overview}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{2.6cm}L{5.4cm}L{7.4cm}@{}}
+\caption{Representative API route groups}\label{tab:api}\\
+\toprule Method & Route & Purpose\\\midrule
+\endfirsthead
+\toprule Method & Route & Purpose\\\midrule
+\endhead
+POST & \path{/api/auth/register} / \path{/api/auth/login} & Create an account or authenticate a user and return a JWT-backed session.\\
+GET, PATCH & \path{/api/auth/me} & Read or update the authenticated user's profile.\\
+GET, POST & \path{/api/projects} & List the user's projects or create a new project.\\
+\shortstack[l]{GET, PATCH,\\DELETE} & \path{/api/projects/:projectId} & Read, update or delete an owner-scoped project.\\
+POST & \path{/api/workspace/generation/analyze} & Enqueue script analysis and return a job/session envelope.\\
+GET & \path{/api/workspace/jobs/:jobId} & Retrieve the status of a durable job.\\
+POST & \path{/api/workspace/jobs/:jobId/cancel} & Request cancellation of a job.\\
+PATCH & \path{/api/workspace/generation/scenes/:sceneId} & Save a reviewed scene description or scene update.\\
+POST & \path{/api/workspace/generation/images} & Queue image generation for reviewed scenes.\\
+POST & \path{/api/scenes/:sceneId/regenerate-image} & Queue regeneration for one selected scene.\\
+GET & \path{/api/scenes/project/:projectId/storyboard} & Retrieve the saved storyboard scenes for a project.\\
+POST & \path{/api/internal/jobs/:jobId/complete} & Internal worker callback for successful work, guarded by worker and claim credentials.\\
+\bottomrule
+\end{longtable}
+\setlength{\tabcolsep}{6pt}
+\normalsize
+
+\chapter{Implementation and AI Pipeline}
+\section{Project Team and Contributions}
+The project was developed collaboratively. The following summary identifies each member's principal contribution based on the project plan and team-provided information.
+\begin{table}[H]\centering\small
+\caption{Project team responsibilities}\label{tab:team}
+\begin{tabularx}{\textwidth}{L{3.0cm}L{3.2cm}Y}\toprule
+Team member & Primary area & Contribution\\\midrule
+Muhammad Rayyan & Frontend development & React interface and implementation of the main user-facing pages.\\
+\textbf{Muhammad Zubair} & \textbf{AI integration and backend workflow} & \textbf{Integrated Groq script analysis and image-prompt generation with the existing job workflow, and worked on Agnes AI image generation and Cloudinary storage integration.}\\
+Malik Abu Zararah & Backend and authentication & Express backend, authentication and database-related implementation.\\
+Muskan Zahra & UI/UX design & Designed the user experience and interface layouts in Figma for the team to implement in the web application.\\
+\bottomrule\end{tabularx}
+\end{table}
+\textit{Note:} These are primary areas of contribution and do not imply that each member worked exclusively in one area.
+
+\section{Major Modules}
+The frontend is organized into React pages, reusable components, routes and API services. Key screens include Landing, Login/Register, Dashboard, Create Project, Scene Analysis, Scene Review, Image Generation, Scene Editor, Storyboard, Resume Project and Settings. Shared frontend services handle authentication, API requests, polling, generation sessions, project/scene mapping, downloads and user feedback.
+The backend uses Express routes, controllers, middleware, Mongoose models, services and workers. \texttt{analysisWorker.js} handles Groq analysis jobs. \texttt{imageWorker.js} handles image generation, storage and regeneration. \texttt{storyboardAnalysis.js} coordinates planning, prompt batches, validation, recovery and checkpoints. \texttt{groqService.js}, \texttt{agnesService.js}, \texttt{cloudinaryService.js} and \texttt{imagePrompt.js} isolate provider and prompt logic.
+\section{Groq Script Analysis}
+The current analyzer uses a Groq API service with a default model value \texttt{openai/gpt-oss-20b}. It asks for numbered scene descriptions and then generates image prompts in batches. Manual scene count is preserved when successful. Outputs are validated for scene number, ordering, non-empty description, prompt usability, count and configured text limits. If provider output is malformed or partial, bounded recovery requests target missing slots where possible. Validated successful scenes are checkpointed. A failure retains partial work and the user can choose Retry Failed Scenes. The former mandatory continuity profile/frame stages were bypassed after repeated structured-output failures.
+\section{Image Generation}
+For each reviewed scene, the backend composes the final provider prompt with the latest editable image prompt, aspect ratio, selected visual style and applicable saved lightweight character identity traits. A guarded path respects intentional changes and gives edited text precedence.
+
+Agnes AI uses model \texttt{agnes-image-2.5-flash} at \url{https://apihub.agnes-ai.com/v1/images/generations}. The service validates image response format and bytes. The implementation preserves the provider-returned image bytes without resizing or compression.
+\section{Cloudinary and Scene Regeneration}
+A successful Agnes response is uploaded to Cloudinary using a signed server-side request and a unique asset identifier. The returned secure HTTPS URL and relevant dimensions/byte metadata are associated with the matching project and scene in MongoDB. Upload retry can reuse spooled original bytes to avoid an unnecessary second generation. Regeneration operates on one selected scene and replaces the old image only after new generation, upload and persistence succeed. Image history is retained according to the existing bounded history behavior.
+\chapter{Security, Reliability and Deployment}
+\section{Authentication and Authorization}
+The backend supports password authentication with bcryptjs and signed JWT sessions. Google sign-in is integrated through Google Auth Library, with client-side sign-in UI. Middleware verifies authorization and controllers scope user-owned records. Internal workers authenticate with a separate server-only token and job claim tokens. JWT settings include expiry, issuer, audience and token-version checks according to source. Provider credentials are read only by the backend.
+\section{Data Protection}
+Script text is encrypted before MongoDB persistence using AES-GCM and a stable server-side data encryption key. Passwords are stored as hashes rather than plaintext. API and internal worker routes use validation and rate limits. HTTP security headers are configured through Helmet. CORS allows configured frontend origins. Error responses use safe messages and diagnostics rather than arbitrary provider bodies. Private environment files and key values are not included in this report.
+\section{Background Work and Failure Handling}
+Jobs use queued, processing and terminal states with claims, leases, heartbeats and bounded recovery for worker interruption. Worker callbacks are checked against current claims and revisions so stale results do not overwrite newer edits. Analysis keeps valid checkpoints and manual retry targets missing scenes. Image jobs preserve already generated assets. Provider rate limits and malformed schemas have separate error handling. Automatic multi-resume background recovery and its cooldown UI were intentionally rolled back. The normal workflow does not claim a job is complete when requested scenes are missing.
+\chapter{Testing, Results and Limitations}
+\section{Automated Testing}
+Backend tests use Node's test runner, mocked provider transports and MongoMemoryReplSet integration tests. Frontend tests exercise service logic, polling, scene-count input, generation states and loading feedback. The previously recorded results are summarized in Table~\ref{tab:test-results}. They should be treated as historical test evidence because the suites were not rerun specifically for this report.
+\begin{table}[H]\centering\small
+\caption{Previously recorded automated test results}\label{tab:test-results}
+\begin{tabularx}{\textwidth}{l c Y}\toprule
+Test area & Reported result & Notes\\\midrule
+Backend automated tests & 306 passed & Node test runner and mocked/integration test coverage\\
+Frontend automated tests & 40 passed & Service logic, polling, form and UI-state tests\\
+MongoDB integration tests & 33 passed & Reported against an isolated MongoDB 8.0.30 test instance\\
+Lint and production build & Passed & Previously reported ESLint and Vite build checks\\\bottomrule
+\end{tabularx}
+\end{table}
+The counts above are reproduced from prior project verification notes and are not an independently observed test run for this report.
+\section{Controlled Live Provider Observations}
+During a recent controlled test, one live Groq attempt returned a successful scene plan but a structured-output validation error for prompt generation. A later small fictional script produced a valid scene and prompt through Groq. Agnes then returned an image successfully and Cloudinary accepted the upload. On the failed Groq attempt, a separate fictional fallback prompt was used for the Agnes check. This confirms that the individual provider integrations were observed working. However, the same prompt produced by Groq was not traced through Agnes and Cloudinary in one successful run. A live end-to-end acceptance test therefore remains outstanding.
+
+\chapter{Future Enhancements and Conclusion}
+\section{Future Enhancements}
+Possible future work includes a controlled single-run live test from the original script through image storage; real image comparison for recurring identities; documented reference-image conditioning if supported by the provider; production deployment preparation; backup/monitoring procedures; broader browser end-to-end and accessibility testing; and UI configuration for real official social profiles. Video, voice-over, PDF export, collaboration and payments are outside the current implemented scope.
+\section{Conclusion}
+ScriptVision demonstrates an integrated web application for converting a user script into a persistent visual storyboard. Its architecture combines a React interface, authenticated Express API, MongoDB jobs and project state, Groq scene and prompt generation, Agnes image generation, and Cloudinary storage. Scene-level checkpoints and manual retry protect successful work during partial failures, while prompt editing and selected-scene regeneration support iteration. The project has substantial offline and isolated database test coverage according to prior reports. Remaining work centres on provider variability, full live end-to-end verification, real image consistency evaluation, institutional sign-off and deployment-specific configuration. The system is a functional academic prototype, with production readiness still to be demonstrated.
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{wonderunit} Wonder Unit, \emph{Storyboarder}. Available: \url{https://wonderunit.com/storyboarder/}.
+\bibitem{storyboardthat} Storyboard That, \emph{Storyboard Creator}. Available: \url{https://www.storyboardthat.com/}.
+\bibitem{boords} Boords, \emph{AI Storyboard Generator}. Available: \url{https://boords.com/ai-storyboard-generator}.
+\end{thebibliography}
+
+\end{document}

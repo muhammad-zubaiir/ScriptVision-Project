@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScriptVision and ChatGPT — Short Comparison</title>
+<style>
+@page { size: A4 landscape; margin: 12mm 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #172033; font: 10pt/1.42 "Aptos", "Segoe UI", Arial, sans-serif; }
+.page { height: 186mm; page-break-after: always; position: relative; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+.topline { color:#7063d5; text-transform:uppercase; letter-spacing:1.7px; font-size:8pt; font-weight:700; border-bottom:1px solid #e5e7ef; padding-bottom:4mm; }
+h1 { font-size:27pt; line-height:1.08; margin:9mm 0 2mm; color:#141a2e; letter-spacing:-.7px; }
+h2 { font-size:15pt; margin:0 0 3mm; color:#171d32; }
+p { margin:0 0 3mm; }
+.subtitle { color:#5e667b; font-size:12pt; max-width:225mm; }
+.hero { background:linear-gradient(120deg,#171e3d,#39346d); color:white; padding:6mm 8mm; border-radius:4mm; margin:5mm 0; }
+.hero strong { font-size:15pt; }
+.hero p { color:#e4e6f4; margin:2mm 0 0; }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:4mm 0; }
+.card { border:1px solid #e2e5ed; border-radius:3mm; padding:4mm; background:#fbfcff; }
+.tag { color:#7063d5; text-transform:uppercase; letter-spacing:1px; font-size:7.5pt; font-weight:700; margin-bottom:2mm; }
+.result { font-size:13pt; font-weight:700; margin-bottom:1mm; }
+.muted { color:#636c80; }
+table { width:100%; border-collapse:collapse; margin:3mm 0; font-size:8.5pt; }
+th { text-align:left; background:#242b4b; color:#fff; padding:2mm; }
+td { border-bottom:1px solid #e4e7ef; padding:1.7mm 2mm; vertical-align:top; }
+tr:nth-child(even) td { background:#f7f8fc; }
+.note { border-left:3px solid #8273ed; background:#f4f2ff; padding:3mm 4mm; border-radius:1mm; margin-top:3mm; }
+.small { font-size:8.5pt; color:#626b80; }
+.footer { position:absolute; bottom:0; left:0; right:0; border-top:1px solid #e5e7ef; padding-top:2mm; color:#7c8393; font-size:8pt; display:flex; justify-content:space-between; }
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:7mm; margin-top:5mm; }
+.shot { border:1px solid #e1e4ec; background:#f8f9fc; border-radius:3mm; padding:3mm; }
+.shot img { display:block; width:100%; height:82mm; object-fit:contain; background:#10131b; border-radius:2mm; }
+.caption { margin-top:2.5mm; font-weight:700; font-size:9pt; }
+.caption span { display:block; color:#60697d; font-weight:400; font-size:8pt; margin-top:1mm; }
+.closing { margin-top:5mm; background:#f4f2ff; padding:4mm 5mm; border-radius:2mm; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="topline">ScriptVision · University project comparison · 9 December 2026</div>
+  <h1 style="margin-top:6mm">ScriptVision and ChatGPT</h1>
+  <p class="subtitle">A short, screenshot-based comparison of one three-scene storyboard task.</p>
+
+  <div class="hero">
+    <strong>Same story. Different storyboard outputs.</strong>
+    <p>Mira crosses a stormy red wooden bridge to help a fox, then reaches a cabin with a round blue window. The requested visual cues included her mustard-yellow raincoat and brass lantern.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="tag">ScriptVision</div><div class="result">3 scene cards with 3 images</div><p class="muted">The project storyboard shows three separate numbered scene cards, each with an image, description, and actions such as view, edit, regenerate, and download.</p></div>
+    <div class="card"><div class="tag">ChatGPT</div><div class="result">One combined 3-panel image</div><p class="muted">The supplied screenshot shows all three story moments in one composed image. ChatGPT then reported that image-generation usage was temporarily unavailable until the displayed reset time.</p></div>
+  </div>
+
+  <h2>Observed comparison</h2>
+  <table>
+    <thead><tr><th>Item</th><th>ScriptVision</th><th>ChatGPT</th></tr></thead>
+    <tbody>
+      <tr><td>Scenes represented</td><td>Three numbered scenes</td><td>Three panels in a single image</td></tr>
+      <tr><td>Image output visible</td><td>Three separate image cards</td><td>One combined storyboard image</td></tr>
+      <tr><td>Editing workflow visible</td><td>Per-scene view, edit, regenerate and download controls</td><td>ChatGPT image edit control is visible; no separate scene-card workflow is shown</td></tr>
+      <tr><td>Limit encountered</td><td>No limit is visible in the supplied ScriptVision capture</td><td>Usage-limit message appears after image output</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="padding:2mm 3mm;font-size:8.5pt"><b>Method:</b> One run each; same story, native product workflows. Descriptive screenshot comparison, not a general product ranking.</div>
+  <div class="footer"><span>Script-to-storyboard comparison</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <div class="topline">Visual evidence · supplied screenshots</div>
+  <h1 style="font-size:23pt;margin-top:5mm">What the test produced</h1>
+  <p class="subtitle" style="font-size:10.5pt">The images below are the user-provided captures from the two tested workflows.</p>
+  <div class="shots">
+    <figure class="shot" style="margin:0">
+      <img src="comparison-assets/scriptvision-test.png" alt="ScriptVision storyboard with three separate scene cards and images">
+      <figcaption class="caption">ScriptVision — three separate scene cards<span>Each scene appears as its own card with a separate image and scene actions.</span></figcaption>
+    </figure>
+    <figure class="shot" style="margin:0">
+      <img src="comparison-assets/chatgpt-test.png" alt="ChatGPT storyboard output showing a three-panel image and usage-limit message">
+      <figcaption class="caption">ChatGPT — one three-panel image<span>The screenshot also shows a message that image generation is temporarily unavailable until the displayed reset time.</span></figcaption>
+    </figure>
+  </div>
+  <div class="closing"><b>Conclusion for presentation:</b> ScriptVision’s tested workflow organizes generated imagery as separate scenes that can be managed individually. ChatGPT’s screenshot shows a single combined visual for the same three-part story, followed by a usage-limit notice. Results may differ by account, model, settings, and product updates.</div>
+  <p class="small" style="margin-top:3mm">Prepared from the application screenshots supplied for this comparison. No additional model runs were performed while preparing this report.</p>
+  <div class="footer"><span>Script-to-storyboard comparison</span><span>2 / 2</span></div>
+</section>
+</body>
+</html>

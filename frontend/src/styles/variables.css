@@ -1,0 +1,135 @@
+/* ============================================================
+   ScriptVision — Design Tokens
+   THEME: Jelliu-style light SaaS — cool neutrals + blue accent
+   ------------------------------------------------------------
+   Every color, size, spacing, radius and shadow is defined HERE.
+   Re-branding the whole app = editing this one file.
+
+   Theme switching: data-bs-theme="light|dark" on <html>,
+   set by src/services/themeService.js.
+   ============================================================ */
+
+/* ---------- 1. Theme-independent tokens ---------- */
+:root {
+  --sv-sidebar-width: 248px;
+  --sv-content-max-width: 1120px;
+  --sv-content-padding-x: 40px;
+
+  /* Spacing — 8 / 12 / 16 / 24 / 32 / 40 / 48 */
+  --sv-space-1: 8px;
+  --sv-space-2: 12px;
+  --sv-space-3: 16px;
+  --sv-space-4: 24px;
+  --sv-space-5: 32px;
+  --sv-space-6: 40px;
+  --sv-space-7: 48px;
+
+  /* Radius — inputs 10, cards 16, modals 20 */
+  --sv-radius-sm: 10px;
+  --sv-radius-md: 16px;
+  --sv-radius-lg: 20px;
+  --sv-radius-full: 999px;
+
+  --sv-transition-fast: 150ms ease;
+  --sv-transition: 220ms ease;
+
+  --sv-font-family: 'Plus Jakarta Sans', system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sv-font-display: clamp(2.25rem, 5vw, 3.25rem);
+  --sv-font-page: 1.875rem;
+  --sv-font-section: 1.25rem;
+  --sv-font-card: 1.0625rem;
+  --sv-font-body: 1rem;
+  --sv-font-small: 0.875rem;
+  --sv-font-caption: 0.75rem;
+}
+
+/* ---------- 2. Light theme (default) ---------- */
+:root,
+[data-bs-theme='light'] {
+  color-scheme: light;
+
+  /* Accent — vivid SaaS blue */
+  --sv-primary: #2563eb;
+  --sv-primary-hover: #1d4ed8;
+  --sv-primary-active: #1e40af;
+  --sv-primary-text: #1d4ed8;
+  --sv-primary-subtle: #e8eefd;
+  --sv-on-primary: #ffffff;
+
+  /* Neutrals — cool */
+  --sv-bg: #f7f8fb;
+  --sv-surface: #ffffff;
+  --sv-surface-secondary: #eff1f6;
+  --sv-text: #0f172a;
+  --sv-muted: #5b6473;
+  --sv-border: #e4e8ef;
+
+  /* Status */
+  --sv-success: #15803d;
+  --sv-success-subtle: #e7f4ec;
+  --sv-warning: #a16207;
+  --sv-warning-subtle: #fcf4dc;
+  --sv-danger: #dc3545;
+  --sv-danger-hover: #c62b3b;
+  --sv-on-danger: #ffffff;
+  --sv-danger-subtle: #fce8ea;
+
+  /* Misc */
+  --sv-skeleton: #e9edf3;
+  --sv-skeleton-sheen: rgba(255, 255, 255, 0.75);
+  --sv-focus-ring: rgba(37, 99, 235, 0.25);
+
+  /* Elevation */
+  --sv-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --sv-shadow-md: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --sv-shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.13);
+
+  /* Accent glow */
+  --sv-glow: 0 8px 24px rgba(37, 99, 235, 0.35);
+
+  /* Gradient accent */
+  --sv-primary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+  --sv-primary-gradient-hover: linear-gradient(135deg, #2f6fe0 0%, #1d4ed8 55%, #1a3fb8 100%);
+}
+
+/* ---------- 3. Dark theme — cool near-black + light blue ---------- */
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  --sv-primary: #8fa5ff;
+  --sv-primary-hover: #9fb4ff;
+  --sv-primary-active: #afc1ff;
+  --sv-primary-text: #9db4ff;
+  --sv-primary-subtle: rgba(124, 154, 255, 0.16);
+  --sv-on-primary: #0b1226;
+
+  --sv-bg: #070a12;
+  --sv-surface: #0e1420;
+  --sv-surface-secondary: #161d2b;
+  --sv-text: #f0f3f8;
+  --sv-muted: #949dae;
+  --sv-border: #232c3d;
+
+  --sv-success: #4ade80;
+  --sv-success-subtle: rgba(74, 222, 128, 0.15);
+  --sv-warning: #facc15;
+  --sv-warning-subtle: rgba(250, 204, 21, 0.15);
+  --sv-danger: #f87171;
+  --sv-danger-hover: #f98a8a;
+  --sv-on-danger: #201215;
+  --sv-danger-subtle: rgba(248, 113, 113, 0.15);
+
+  --sv-skeleton: #1b2230;
+  --sv-skeleton-sheen: rgba(255, 255, 255, 0.07);
+  --sv-focus-ring: rgba(124, 154, 255, 0.38);
+
+  --sv-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --sv-shadow-md: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --sv-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  --sv-glow: 0 8px 28px rgba(124, 154, 255, 0.4);
+
+  --sv-primary-gradient: linear-gradient(135deg, #9fb4ff 0%, #8fa5ff 55%, #6e8bfa 100%);
+  --sv-primary-gradient-hover: linear-gradient(135deg, #afc1ff 0%, #9fb4ff 55%, #8fa5ff 100%);
+}

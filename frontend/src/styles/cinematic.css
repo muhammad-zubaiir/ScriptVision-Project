@@ -1,0 +1,799 @@
+/* ============================================================
+   ScriptVision — CINEMATIC DESIGN SYSTEM
+   The black / liquid-glass / serif-italic language for the
+   landing experience. Scoped to .sv-cine so the workspace
+   keeps its own theme until the language is extended there.
+
+   Glass utilities are GLOBAL (no .sv-cine prefix) so later
+   steps can reuse them anywhere in the app.
+   ============================================================ */
+
+/* --- Scope tokens ------------------------------------------ */
+.sv-cine {
+  --cine-bg: #000000;
+  --cine-text: #ffffff;
+  --cine-accent: #ff8a3c; /* the one whisper of ScriptVision orange */
+  --cine-font-heading: 'Instrument Serif', Georgia, serif;
+  --cine-font-body: 'Barlow', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --cine-ease: cubic-bezier(0.33, 1, 0.68, 1); /* easeOut */
+
+  min-height: 100vh;
+  background: var(--cine-bg);
+  color: var(--cine-text);
+  font-family: var(--cine-font-body);
+}
+
+.sv-cine ::selection {
+  background: rgba(255, 138, 60, 0.35);
+}
+
+/* Keyboard focus — accent whisper, visible on black */
+.sv-cine a:focus-visible,
+.sv-cine button:focus-visible {
+  outline: 2px solid var(--cine-accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   LIQUID GLASS UTILITIES (verbatim from the reference spec)
+   ============================================================ */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: none;
+  box-shadow:
+    4px 4px 4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass-strong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* No backdrop-filter support → readable dark tint instead of near-invisible */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .liquid-glass-strong {
+    background: rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ============================================================
+   MOTION — entrance + word blur-in (CSS, no libraries)
+   ============================================================ */
+@keyframes sv-cine-in {
+  from {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Delay comes from the inline --sv-cine-delay custom property */
+.sv-cine-in {
+  animation: sv-cine-in 0.9s var(--cine-ease) both;
+  animation-delay: var(--sv-cine-delay, 0s);
+}
+
+@keyframes sv-blur-word {
+  0% {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  50% {
+    filter: blur(5px);
+    opacity: 0.5;
+    transform: translateY(-5px);
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sv-blur-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.1em;
+  margin: 0;
+}
+.sv-blur-word {
+  display: inline-block;
+  margin-right: 0.28em; /* not nbsp — tight tracking eats those */
+  opacity: 0;
+}
+.sv-blur-text.is-visible .sv-blur-word {
+  animation: sv-blur-word 0.7s var(--cine-ease) both; /* delay inline per word */
+}
+.sv-blur-word-accent {
+  color: var(--cine-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-cine-in,
+  .sv-blur-text .sv-blur-word {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   NAVBAR — fixed, floating glass chrome
+   ============================================================ */
+.sv-cine-nav {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 20px;
+}
+@media (min-width: 1024px) {
+  .sv-cine-nav {
+    padding-inline: 64px;
+  }
+}
+
+/* 48×48 glass circle with the italic serif monogram */
+.sv-cine-wordmark {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Center glass pill (links + CTA) — desktop only */
+.sv-cine-nav-pill {
+  display: none;
+  align-items: center;
+  padding: 6px;
+  border-radius: 999px;
+}
+@media (min-width: 1024px) {
+  .sv-cine-nav-pill {
+    display: inline-flex;
+  }
+}
+.sv-cine-nav-link {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.sv-cine-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* White pill CTA */
+.sv-cine-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+.sv-cine-nav-cta:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000;
+}
+
+/* Right slot: CTA on mobile, invisible 48px balance on desktop */
+.sv-cine-nav-right {
+  display: flex;
+  align-items: center;
+}
+.sv-cine-nav-spacer {
+  display: none;
+  width: 48px;
+  height: 48px;
+}
+@media (min-width: 1024px) {
+  .sv-cine-nav-cta-mobile {
+    display: none !important;
+  }
+  .sv-cine-nav-spacer {
+    display: block;
+  }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.sv-cine-hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--cine-bg);
+  overflow: hidden; /* clips the oversized video */
+}
+
+/* Background video: 120% size, top-aligned, centered */
+.sv-cine-hero-video {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  object-position: top;
+  z-index: 0;
+}
+
+.sv-cine-hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 96px 16px 0; /* top clears the fixed navbar */
+}
+
+.sv-cine-hero-center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- Badge --- */
+.sv-cine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+}
+.sv-cine-badge-new {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.sv-cine-badge-text {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Headline (BlurText container) --- */
+.sv-cine-headline {
+  margin-top: 20px;
+  max-width: 42rem;
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+/* --- Subheading --- */
+.sv-cine-sub {
+  margin-top: 16px;
+  max-width: 42rem;
+  font-family: var(--cine-font-body);
+  font-weight: 300;
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* --- CTAs --- */
+.sv-cine-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.sv-cine-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.sv-cine-cta-primary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.sv-cine-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.sv-cine-cta-secondary:hover {
+  text-decoration: underline;
+}
+.sv-cine-cta-secondary .bi {
+  font-size: 1.05rem;
+}
+
+/* --- Stats cards --- */
+.sv-cine-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.sv-cine-stat {
+  width: 220px;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.sv-cine-stat-icon {
+  font-size: 28px;
+  line-height: 1;
+  color: #fff;
+}
+.sv-cine-stat-value {
+  margin-top: auto;
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-size: 2.25rem;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: #fff;
+}
+.sv-cine-stat-label {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: #fff;
+}
+
+/* --- Partners / style strip --- */
+.sv-cine-partners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+.sv-cine-partners-chip {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fff;
+}
+.sv-cine-partners-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+@media (min-width: 768px) {
+  .sv-cine-partners-row {
+    gap: 64px;
+  }
+}
+.sv-cine-partner {
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+
+/* ============================================================
+   STEP 30 — CAPABILITIES + REMAINING CINEMATIC SECTIONS
+   ============================================================ */
+
+/* --- Shared section shell + container ----------------------- */
+.sv-cine-section {
+  position: relative;
+  background: var(--cine-bg);
+  overflow: hidden; /* clips the full-bleed video */
+}
+/* Anchor targets clear the fixed navbar */
+.sv-cine-section[id] {
+  scroll-margin-top: 88px;
+}
+
+.sv-cine-container {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .sv-cine-container { padding-inline: 32px; }
+}
+@media (min-width: 1280px) {
+  .sv-cine-container { padding-inline: 40px; }
+}
+
+/* Full-bleed background video (Capabilities) */
+.sv-cine-section-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* --- Kickers + section titles -------------------------------- */
+.sv-cine-kicker {
+  margin-bottom: 24px;
+  font-family: var(--cine-font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sv-cine-title {
+  margin: 0;
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.sv-cine-title-md {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* --- Capabilities --------------------------------------------- */
+.sv-cine-cap-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 96px 0 40px;
+}
+.sv-cine-cap-head {
+  margin-bottom: auto; /* header up top, cards anchored low */
+}
+
+.sv-cine-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 64px;
+}
+@media (min-width: 768px) {
+  .sv-cine-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sv-cine-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 24px;
+  border-radius: 20px; /* 1.25rem — reference */
+}
+
+.sv-cine-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 44×44 nested glass icon tile */
+.sv-cine-card-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px; /* 0.75rem — reference */
+  color: #fff;
+}
+
+.sv-cine-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 70%;
+}
+.sv-cine-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+/* Bottom block pushed down by the flex spacer effect */
+.sv-cine-card-bottom {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.sv-cine-card-title {
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -1px;
+  line-height: 1;
+  color: #fff;
+}
+.sv-cine-card-body {
+  margin-top: 12px;
+  max-width: 32ch;
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- How It Works ---------------------------------------------- */
+.sv-cine-hiw {
+  padding: 96px 0;
+}
+.sv-cine-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+@media (min-width: 768px) {
+  .sv-cine-steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1200px) {
+  .sv-cine-steps { grid-template-columns: repeat(5, 1fr); }
+}
+.sv-cine-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 16px;
+}
+.sv-cine-step-num {
+  font-family: var(--cine-font-heading);
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--cine-accent);
+}
+.sv-cine-step-title {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #fff;
+}
+.sv-cine-step-text {
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- FAQ -------------------------------------------------------- */
+.sv-cine-faq-section {
+  padding: 96px 0;
+}
+.sv-cine-faq {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: #ffffff;
+  --bs-accordion-border-color: rgba(255, 255, 255, 0.14);
+  --bs-accordion-btn-color: #ffffff;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--cine-accent);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(255, 138, 60, 0.25);
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M8 2.5v11M2.5 8h11' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M8 2.5v11M2.5 8h11' stroke='%23ff8a3c' stroke-width='2' stroke-linecap='round'/%3e%3c/svg%3e");
+
+  max-width: 760px;
+  margin-top: 48px;
+}
+.sv-cine-faq .accordion-item {
+  border: none;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  background: transparent;
+}
+.sv-cine-faq .accordion-item:last-child {
+  margin-bottom: 0;
+}
+.sv-cine-faq .accordion-button {
+  padding: 18px 20px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #fff;
+  background: transparent;
+}
+.sv-cine-faq .accordion-button::after {
+  width: 1.1rem;
+  height: 1.1rem;
+  background-size: 1.1rem;
+  transition: transform 200ms ease;
+}
+.sv-cine-faq .accordion-button:not(.collapsed)::after {
+  transform: rotate(45deg); /* plus → × */
+}
+.sv-cine-faq .accordion-body {
+  padding: 14px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* --- Closing CTA ------------------------------------------------ */
+.sv-cine-cta {
+  padding: 120px 0;
+  text-align: center;
+}
+.sv-cine-cta .sv-cine-kicker {
+  text-align: center;
+}
+.sv-cine-cta-sub {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+.sv-cine-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.sv-cine-cta-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* --- Footer ------------------------------------------------------ */
+.sv-cine-footer {
+  padding: 48px 0 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+.sv-cine-footer-tagline {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+}
+.sv-cine-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sv-cine-footer-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.sv-cine-footer-links a:hover {
+  color: #fff;
+}
+.sv-cine-footer-bottom {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}

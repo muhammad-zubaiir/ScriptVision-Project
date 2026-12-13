@@ -1,0 +1,9 @@
+{
+  "name": "scriptvision",
+  "private": true,
+  "scripts": {
+    "dev": "node backend/scripts/dev-full.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  }
+}

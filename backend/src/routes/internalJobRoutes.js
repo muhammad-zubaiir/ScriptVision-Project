@@ -1,0 +1,11 @@
+const express = require("express");
+const requireWorker = require("../middleware/requireWorker");
+const controller = require("../controllers/jobController");
+const router = express.Router();
+router.use(requireWorker);
+router.get("/next", controller.claim);
+router.patch("/:jobId/progress", controller.progress);
+router.post("/:jobId/heartbeat", controller.heartbeat);
+router.post("/:jobId/complete", controller.complete);
+router.post("/:jobId/fail", controller.fail);
+module.exports = router;

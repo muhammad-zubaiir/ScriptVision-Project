@@ -1,0 +1,18 @@
+const express = require("express");
+const requireAuth = require("../middleware/auth");
+const controller = require("../controllers/workspaceController");
+const router = express.Router();
+router.use(requireAuth);
+router.route("/settings").get(controller.getSettings).patch(controller.updateSettings);
+router.route("/draft").get(controller.getDraft).put(controller.saveDraft).delete(controller.clearDraft);
+router.route("/generation").get(controller.getGeneration).post(controller.startGeneration).delete(controller.clearGeneration);
+router.post("/generation/analyze", controller.enqueueAnalysis);
+router.post("/generation/resume/:projectId", controller.resumeGeneration);
+router.post("/generation/images", controller.enqueueImages);
+router.post("/generation/return-to-script", controller.saveSessionDraft);
+router.post("/generation/complete", controller.completeGeneration);
+router.patch("/generation/scenes/:sceneId", controller.updateGenerationScene);
+router.get("/jobs/:jobId", controller.getJob);
+router.post("/jobs/:jobId/cancel", controller.cancelJob);
+router.delete("/account", controller.deleteAccount);
+module.exports = router;

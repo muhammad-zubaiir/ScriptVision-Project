@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScriptVision Model Comparison Test</title>
+<style>
+@page { size: A4 landscape; margin: 10mm 12mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; color: #20243a; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; }
+body { background: #fff; }
+.page { width: 100%; height: 187mm; page-break-after: always; position: relative; overflow: hidden; padding: 0 0 9mm; }
+.page:last-child { page-break-after: auto; }
+.topline { display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #dce1ee; padding: 0 0 3mm; color:#6c7289; font-size:8pt; letter-spacing:.08em; text-transform:uppercase; }
+.brand { color:#6655d8; font-weight:700; letter-spacing:.12em; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-size:28pt; line-height:1.08; letter-spacing:-.03em; margin:0 0 5mm; color:#171a2d; }
+h2 { font-size:18pt; margin:0 0 4mm; color:#1d2240; }
+h3 { font-size:11pt; margin:0 0 2mm; color:#342f66; }
+p { line-height:1.4; margin:0 0 3mm; }
+.muted { color:#69718a; }
+.small { font-size:8.3pt; line-height:1.35; }
+.tiny { font-size:7.4pt; line-height:1.3; }
+.cover { background:linear-gradient(135deg,#111729 0%,#20284b 66%,#453f8a 100%); border-radius:5mm; color:#f7f8ff; padding:12mm 14mm; height:178mm; display:flex; flex-direction:column; justify-content:space-between; }
+.cover .brand { color:#b8abff; font-size:9pt; }
+.cover h1 { color:white; font-size:34pt; max-width:210mm; }
+.cover .subtitle { color:#d5d9ed; font-size:13pt; max-width:205mm; line-height:1.4; }
+.cover .stamp { display:inline-block; border:1px solid #a99dff; border-radius:20mm; padding:2mm 4mm; color:#e5e1ff; font-size:8pt; letter-spacing:.04em; }
+.cover-grid { display:grid; grid-template-columns: repeat(4,1fr); gap:3mm; margin-top:8mm; }
+.cover-card { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.15); border-radius:3mm; padding:4mm; min-height:30mm; }
+.cover-card b { display:block; font-size:10pt; margin-bottom:1mm; color:#fff; }
+.cover-card span { color:#d6d9ea; font-size:8.5pt; line-height:1.3; }
+.footer { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; border-top:1px solid #dce1ee; padding-top:2mm; color:#7b8195; font-size:7.5pt; }
+.cover + .footer { display:none; }
+.callout { border-left:3px solid #7563e8; background:#f4f2ff; padding:3mm 4mm; border-radius:0 2mm 2mm 0; margin:3mm 0; }
+.callout.warn { border-color:#e4a641; background:#fff8e8; }
+.callout.ok { border-color:#2f9b78; background:#effaf5; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+.card { border:1px solid #e0e4ef; border-radius:3mm; padding:4mm; background:#fff; }
+.metric { font-size:19pt; color:#5c4fd0; font-weight:700; line-height:1; margin-bottom:2mm; }
+.label { font-size:8pt; text-transform:uppercase; color:#7a8198; letter-spacing:.08em; }
+table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:8.2pt; }
+th { text-align:left; background:#202745; color:#fff; padding:2.2mm; font-size:7.5pt; text-transform:uppercase; letter-spacing:.04em; }
+td { border-bottom:1px solid #e3e6ef; padding:2mm 2.2mm; vertical-align:top; line-height:1.32; overflow-wrap:anywhere; }
+tr:nth-child(even) td { background:#f7f8fc; }
+.status { font-weight:700; color:#275f4d; }
+.status.limited { color:#9b6500; }
+.status.no { color:#a34343; }
+.prompt { background:#171b2d; color:#f0f2ff; border-radius:3mm; padding:4mm; font-size:8.3pt; line-height:1.42; white-space:pre-wrap; }
+.scene-row { display:grid; grid-template-columns:13mm 1fr 32mm; gap:3mm; align-items:start; border-bottom:1px solid #e5e8f0; padding:3mm 0; }
+.scene-num { font-size:13pt; font-weight:700; color:#6655d8; }
+.image-chip { border:1px solid #cbd3e3; border-radius:2mm; padding:1.5mm; text-align:center; font-size:7pt; color:#49516d; background:#f8f9fc; }
+.evidence { width:100%; max-height:148mm; object-fit:contain; object-position:center; border:1px solid #d9deea; border-radius:2mm; background:#141414; }
+.evidence.claude { max-height:145mm; }
+.evidence-label { color:#59617b; font-size:8pt; margin:2mm 0 0; }
+.tag { display:inline-block; border:1px solid #d6d9e7; border-radius:10mm; padding:1mm 2.4mm; font-size:7.5pt; margin:0 1mm 1mm 0; color:#4e5571; background:#f7f8fc; }
+.refs li { margin:0 0 2mm; line-height:1.3; }
+a { color:#5146b6; text-decoration:none; }
+.two-col { columns:2; column-gap:9mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="cover">
+    <div>
+      <div class="brand">SCRIPTVISION | UNIVERSITY PROJECT</div>
+      <div style="height:18mm"></div>
+      <span class="stamp">COMPARATIVE TEST REPORT | 09 DECEMBER 2026</span>
+      <div style="height:7mm"></div>
+      <h1>Script-to-Storyboard<br>Comparison Test</h1>
+      <p class="subtitle">A small, evidence-based comparison of ScriptVision, Boords, Claude and ChatGPT using one shared three-scene story brief, with documentation-only context for the storyboard tools cited in the project report.</p>
+      <p class="small" style="color:#c4c9df;max-width:190mm;margin-top:6mm">Test story: Mira, a mustard-yellow raincoat, a brass lantern, a stranded fox, a red bridge, pine forest and a cabin with a round blue window.</p>
+    </div>
+    <div>
+      <div class="cover-grid">
+        <div class="cover-card"><b>ScriptVision</b><span>3 scenes and 3 image cards observed in the local web app.</span></div>
+        <div class="cover-card"><b>Boords</b><span>3 storyboard frames and image panels shown in the supplied capture.</span></div>
+        <div class="cover-card"><b>Claude</b><span>Text scenes and prompts returned; its interface said it could not create images.</span></div>
+        <div class="cover-card"><b>ChatGPT</b><span>Image generation stopped at the account usage limit during this test.</span></div>
+      </div>
+      <p class="tiny" style="color:#c4c9df;margin-top:5mm">Prepared for academic comparison. One short script; one run per accessible product. This is a workflow demonstration, not a statistically controlled model benchmark.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>01 | Test design and fair-use notes</span></div>
+  <h2 style="margin-top:5mm">What was compared</h2>
+  <div class="grid2">
+    <div>
+      <p>The comparison brief asked each accessible system to produce exactly three numbered scenes, each with a visual description and detailed image prompt, preserve Mira's clothing and lantern, keep the recurring bridge, forest and cabin recognizable, avoid extra characters, and generate one image per scene when supported. The complete prompt appears on the next page.</p>
+      <div class="callout"><b>Important method note.</b> The user-facing task was held constant, but each product was used through its native interface. ScriptVision received the story in its script field with Auto Scenes, Cinematic style and 16:9 selected. Boords and Claude received the full natural-language brief manually. Therefore this is a matched-task workflow test, not a token-identical API prompt test.</div>
+      <div class="callout warn"><b>Scope.</b> One short script and one run per accessible product cannot establish general model superiority, image-quality rankings, speed, cost efficiency, or long-story consistency. We did not repeat runs or change prompts to optimize any result.</div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr 1fr;align-content:start">
+      <div class="card"><div class="metric">3</div><div class="label">Requested scenes</div></div>
+      <div class="card"><div class="metric">16:9</div><div class="label">Framing target</div></div>
+      <div class="card"><div class="metric">1</div><div class="label">Script / attempt per product</div></div>
+      <div class="card"><div class="metric">2</div><div class="label">Live screenshots supplied</div></div>
+      <div class="card" style="grid-column:1 / span 2"><h3>What counts as evidence</h3><p class="small">ScriptVision was inspected in its local app and its saved storyboard showed three numbered scenes and image cards. The Boords and Claude screenshots are the user-provided captures. ChatGPT's visible usage-limit message was inspected in the signed-in interface. Wonder Unit Storyboarder and Storyboard That were not run; those rows are based on official documentation only.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>ScriptVision Comparative Test</span><span>09 Dec 2026</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>02 | Shared task and outcome matrix</span></div>
+  <h2 style="margin-top:5mm">Prompt used for the comparison</h2>
+  <div class="prompt">Create a 3-panel cinematic storyboard from the script below. Return exactly three numbered scenes, each with (1) concise visual description and (2) detailed image prompt. Keep Mira's mustard-yellow raincoat and small brass lantern identical in every scene; keep the red wooden bridge, pine forest, and cabin with one round blue window visually consistent. Do not add characters. Also generate one original image per scene if your interface supports image generation. Use 16:9 wide framing. Script: During a stormy evening, Mira, wearing a mustard-yellow raincoat and carrying a small brass lantern, reaches a red wooden bridge beside a pine forest. She notices a stranded fox on the far side. Mira crosses the bridge and holds the lantern low; the fox follows her back to a warm cabin with one round blue window.</div>
+  <div style="height:4mm"></div>
+  <table>
+    <thead><tr><th style="width:15%">Product</th><th style="width:17%">Test status / input route</th><th style="width:15%">Scene result</th><th style="width:15%">Image result</th><th style="width:19%">Consistency observations</th><th style="width:19%">What it demonstrates</th></tr></thead>
+    <tbody>
+      <tr><td><b>ScriptVision</b></td><td>Live local web app. Story submitted in script field; Auto Scenes, Cinematic, 16:9.</td><td>3 scenes appeared in order.</td><td>3 generated image cards appeared in the saved storyboard.</td><td>Generated descriptions retain the raincoat, fox, bridge and cabin details across the three cards. Pixel-level identity and image quality were not independently scored.</td><td>One integrated app flow from script analysis to saved storyboard images.</td></tr>
+      <tr><td><b>Boords</b></td><td>Live Boords Agent. User manually entered the shared prompt.</td><td>3 storyboard frames were created.</td><td>Screenshot shows image panels for all 3 frames.</td><td>Screenshot shows mustard/yellow outerwear, lantern, red bridge, fox and cabin cues across the frame set. No facial-identity score was performed.</td><td>Can turn a manually submitted brief into editable frames and image panels; the tested run used a manual prompt.</td></tr>
+      <tr><td><b>Claude</b></td><td>Live Claude chat. User manually entered the shared prompt.</td><td>Text response states it provided 3 scenes and prompts. Supplied capture shows the response and first scene.</td><td>No generated images. Claude's response says image output is not supported in that interface.</td><td>Claude explicitly proposed repeating shared style wording to help maintain visual consistency.</td><td>Useful for text scene breakdowns and prompt drafting; image creation requires a separate image tool.</td></tr>
+      <tr><td><b>ChatGPT</b></td><td>Live ChatGPT chat. Shared prompt submitted.</td><td>No usable scene breakdown returned in this attempt.</td><td>Image generation was blocked by the account's displayed usage limit.</td><td>Not evaluated.</td><td>Inconclusive for capability. This run shows a plan/session limit, not that ChatGPT cannot generate images.</td></tr>
+      <tr><td><b>Wonder Unit Storyboarder</b></td><td>Not run. Official documentation reviewed.</td><td>Manual storyboard drawing/organization; Fountain screenplay can be opened.</td><td>No same-prompt AI image run in this test.</td><td>Not evaluated.</td><td>A drawing-focused desktop workflow, not a verified automated script-to-generated-image pipeline in this comparison.</td></tr>
+      <tr><td><b>Storyboard That</b></td><td>Not run. Official quick-start documentation reviewed.</td><td>Creator workflow uses cells and visual assets.</td><td>No same-prompt AI image run in this test.</td><td>Not evaluated.</td><td>A drag-and-drop storyboard creator; automated AI scene/image generation was not established by the material reviewed.</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>Observed results, not a universal ranking</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>03 | ScriptVision live run</span></div>
+  <h2 style="margin-top:5mm">Local application result: 3 scenes, 3 image cards</h2>
+  <p class="muted">Project title: <b>Comparison test - Mira and the Fox</b> | Input mode: Auto Scenes | Style: Cinematic | Aspect ratio: 16:9</p>
+  <div class="scene-row"><div class="scene-num">01</div><div><h3>Bridge arrival</h3><p>Mira, in a mustard-yellow raincoat, steps onto the red wooden bridge, lantern low, the storm roars overhead.</p></div><div class="image-chip">Generated image card observed</div></div>
+  <div class="scene-row"><div class="scene-num">02</div><div><h3>Fox rescue begins</h3><p>She spots a stranded fox on the far side; the fox watches her as she crosses the bridge.</p></div><div class="image-chip">Generated image card observed</div></div>
+  <div class="scene-row"><div class="scene-num">03</div><div><h3>Cabin arrival</h3><p>Mira reaches the cabin; the fox follows, and together they light the lantern, illuminating the blue window.</p></div><div class="image-chip">Generated image card observed</div></div>
+  <div class="grid2" style="margin-top:5mm">
+    <div class="card"><h3>What passed</h3><p class="small">The app returned three numbered scenes in the expected order and showed an image card on each scene. The scene list was visible after the analysis and generation flow completed. The account's existing project data was not intentionally edited; a separate comparison project was created. Backend defaults are Groq <b>openai/gpt-oss-20b</b> and Agnes <b>agnes-image-2.5-flash</b>; a runtime Groq model override was not verified.</p></div>
+    <div class="card"><h3>Limits of this observation</h3><p class="small">The ScriptVision screen was inspected live, but a separate ScriptVision screenshot file was not supplied in the evidence packet. The report therefore records the visible scene text and image-card state, and does not grade the generated pixels, exact Agnes prompt payload, or cross-frame face similarity.</p></div>
+  </div>
+  <div class="callout ok" style="margin-top:4mm"><b>Takeaway.</b> ScriptVision completed the intended short storyboard workflow in its own UI. This run did not stress-test long scripts, scene recovery, regeneration, cost, latency, or visual identity consistency.</div>
+  <div class="footer"><span>ScriptVision live run observed in local application</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>04 | Boords live test capture</span></div>
+  <h2 style="margin-top:4mm">Boords Agent: manual brief to storyboard</h2>
+  <p class="small">The user reports that the prompt had to be entered manually. The supplied capture shows three frames with scene notes and image panels, alongside the Boords Agent response. The frame descriptions include the raincoat, lantern, fox, bridge and cabin/window cues. This is one run only.</p>
+  <img class="evidence" src="comparison-assets/boords-live-storyboard.png" alt="User-provided screenshot of Boords storyboard test">
+  <p class="evidence-label">Evidence: user-provided Boords screenshot, captured 09 Dec 2026. The test does not establish a universal quality advantage or score identity consistency.</p>
+  <div class="footer"><span>Boords screenshot evidence</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>05 | Claude live test capture</span></div>
+  <h2 style="margin-top:4mm">Claude: text scenes and prompts, no image output</h2>
+  <p class="small">Claude's response says it cannot generate images in this interface and then provides visual descriptions and ready-to-use image prompts. The screenshot visibly shows this statement and the beginning of Scene 1. The complete response was not captured in the supplied image.</p>
+  <img class="evidence claude" src="comparison-assets/claude-text-output.png" alt="User-provided screenshot of Claude text-only storyboard response">
+  <p class="evidence-label">Evidence: user-provided Claude screenshot, captured 09 Dec 2026. This is an interface capability result, not a claim that Claude cannot be paired with a separate image-generation service.</p>
+  <div class="footer"><span>Claude screenshot evidence</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ScriptVision</span><span>06 | Interpretation and sources</span></div>
+  <h2 style="margin-top:5mm">Conclusion for the project presentation</h2>
+  <div class="grid2">
+    <div>
+      <p><b>In this short test, ScriptVision and Boords both showed three storyboard scenes with image panels.</b> Boords required a manually entered prompt in the tested Agent workflow. ScriptVision used its native project form and Auto Scenes, then showed three numbered scenes and image cards. Claude produced text scene descriptions and image prompts but no images in its interface. ChatGPT's run was blocked by the current account usage limit, so its capability is unranked.</p>
+      <p>ScriptVision's academic contribution is its integrated full-stack workflow: user project and scene handling, Groq-based script analysis, Agnes image generation, and Cloudinary/MongoDB persistence. This comparison does not prove that its image model is more realistic or more consistent than Boords. A fair image-quality study would need repeated generations, identical image prompts, controlled aspect ratio/style, saved original files, and blind human ratings.</p>
+      <div class="callout warn"><b>Do not claim:</b> “ScriptVision is better than ChatGPT/Boords” from this small test. A defensible statement is: “ScriptVision completed an integrated three-scene script-to-storyboard run; Boords also created a storyboard from a manual prompt; Claude supplied text prompts but no images; ChatGPT was not assessable due to an account limit.”</div>
+      <p class="small"><b>Next controlled test:</b> capture ScriptVision's three generated images, run a second short script only if provider credits permit, compare identical scene prompts, and record provider/model, aspect ratio, style, time and any visible credit usage. Keep all prompts and evaluation criteria fixed before generation.</p>
+    </div>
+    <div>
+      <h3>Documentation-only products</h3>
+      <p class="small"><b>Wonder Unit Storyboarder.</b> Official materials describe a drawing organizer that can start blank or open a Fountain screenplay and supports drawing/arranging boards. It was not installed or run here. A separate Shot Generator reference workflow exists, so this product should not be described as incapable of visuals; the exact automated script-to-board task was not tested. [1, 2]</p>
+      <p class="small"><b>Storyboard That.</b> Its quick-start guide describes a drag-and-drop creator with scene and character assets. No account was opened, and no AI script-to-image workflow was verified from this run. This row is documentation-only, not proof that no newer or plan-specific AI feature exists. [3]</p>
+      <p class="small"><b>Boords.</b> Official documentation describes importing a script or using an Agent to draft frames, image prompts, and images; reference images/cast options support consistency. Image generation uses the product's normal image credits. [4, 5]</p>
+      <p class="small"><b>ChatGPT.</b> Image creation is available subject to plan/session limits. The displayed limit prevented this test; it is not evidence of model incapability. [6]</p>
+    </div>
+  </div>
+  <h3 style="margin-top:4mm">References</h3>
+  <ol class="refs tiny">
+    <li>Wonder Unit, <a href="https://wonderunit.com/software/storyboarder/">Storyboarder</a>.</li>
+    <li>Wonder Unit, <a href="https://wonderunit.com/storyboarder/faq/">Storyboarder FAQ / Shot Generator</a>.</li>
+    <li>Storyboard That, <a href="https://cdn.storyboardthat.com/site-images/help/storyboard-that-quick-start-guide.pdf">Storyboard That Quick Start Guide</a>.</li>
+    <li>Boords, <a href="https://boords.com/docs/creating-storyboards">Creating storyboards</a> and <a href="https://boords.com/docs/boords-agent">Boords Agent</a>.</li>
+    <li>Boords, <a href="https://boords.com/docs/ai-image-generator">Generating images</a>.</li>
+    <li>OpenAI Help Center, <a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt">Images in ChatGPT</a>.</li>
+  </ol>
+  <p class="tiny muted">Product documentation was reviewed 09 Dec 2026. UI access, subscription status, feature rollouts and usage limits can change. The approved ScriptVision run used its configured live Groq and Agnes pipeline. No paid plan was purchased, no direct provider requests were made outside the application run, and no application source code was changed.</p>
+  <div class="footer"><span>Interpretation, limitations and sources</span><span>06</span></div>
+</section>
+
+</body>
+</html>

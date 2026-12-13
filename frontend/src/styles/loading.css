@@ -1,0 +1,57 @@
+/* Loading feedback uses the existing logo unchanged; all motion is decorative. */
+.sv-brand-spinner { position: relative; display: inline-grid; place-items: center; width: 88px; height: 88px; flex: 0 0 auto; }
+.sv-brand-spinner img { object-fit: contain; animation: sv-brand-float 2.8s ease-in-out infinite; }
+.sv-brand-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sv-brand-ring-track { stroke: #c4b5fd; stroke-opacity: .13; stroke-width: 2; }
+.sv-brand-ring-progress { stroke: #c4b5fd; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 82 289; transform-origin: 50px 50px; animation: sv-brand-orbit 1.8s linear infinite; }
+.sv-branded-loader { animation: sv-loader-reveal 140ms ease-out 180ms both; }
+.sv-loader-inline { padding: 18px 8px; }
+.sv-loader-inline .sv-brand-spinner { width: 64px; height: 64px; }
+.sv-loader-inline .sv-brand-spinner img { width: 36px; height: 42px; }
+.sv-navigation-feedback {
+  position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  z-index: 1090; display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 14px;
+  max-width: calc(100vw - 32px); border: 1px solid #c4b5fd38; border-radius: 20px;
+  color: #f1edff; background: #171722f5; box-shadow: 0 12px 36px #0005, 0 0 24px #a78bfa0d;
+  pointer-events: none; animation: sv-feedback-in 140ms ease-out both;
+}
+.sv-navigation-feedback .sv-brand-spinner { width: 52px; height: 52px; }
+.sv-navigation-feedback .sv-brand-spinner img { width: 28px; height: 34px; }
+.sv-navigation-feedback strong { font-size: .85rem; letter-spacing: .02em; }
+.sv-navigation-feedback .sv-caption { color: #c4bdd9; margin-top: 3px; }
+
+.sv-thumb-state { z-index: 1; flex-direction: column; gap: 12px; font-size: .78rem; font-weight: 500; text-align: center; padding: 16px; }
+.sv-thumb-placeholder { color: var(--sv-muted); }
+.sv-thumb-placeholder > i { font-size: 1.65rem; opacity: .45; }
+.sv-thumb-placeholder::after { content: ''; width: 42%; max-width: 110px; height: 4px; border-radius: 99px; background: var(--sv-border); opacity: .6; }
+.sv-thumb-generating .sv-thumb-frame { border-color: #c4b5fd55; }
+.sv-thumb-generating .sv-thumb-state { color: #d8ccff; }
+.sv-thumb-has-image.sv-thumb-generating .sv-thumb-state { background: #1010186b; text-shadow: 0 1px 8px #000; }
+.sv-thumb-overlay { background: color-mix(in srgb, var(--sv-surface) 52%, transparent); }
+
+:where(a[href], button, summary, [role='button'], label[for], select, input[type='checkbox'], input[type='radio']) { cursor: pointer; }
+:where(button:disabled, input:disabled, select:disabled, [aria-disabled='true']) { cursor: not-allowed; }
+.btn:disabled { pointer-events: auto; opacity: .52; }
+.btn.disabled { opacity: .52; cursor: not-allowed; }
+.btn[aria-busy='true'] { cursor: progress; }
+:where(.btn, .sv-icon-btn, .sv-side-link, .sv-brand) { transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease, opacity 150ms ease; }
+:where(.btn, .sv-icon-btn, .sv-side-link, .sv-brand):active:not(:disabled):not([aria-disabled='true']) { transform: translateY(1px); }
+:where(.sv-side-link, .sv-icon-btn):active { background: #c4b5fd1a; }
+:where(a, button, [role='button']):focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+
+@keyframes sv-brand-orbit { to { transform: rotate(360deg); } }
+@keyframes sv-brand-float { 0%, 100% { transform: translateY(1px) scale(.98); opacity: .9; } 50% { transform: translateY(-2px) scale(1); opacity: 1; } }
+@keyframes sv-loader-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sv-feedback-in { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 575px) {
+  .sv-navigation-feedback { bottom: max(14px, env(safe-area-inset-bottom)); padding: 9px 16px 9px 10px; gap: 10px; }
+  .sv-thumb-state { gap: 9px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-brand-spinner img, .sv-brand-ring-progress, .sv-navigation-feedback,
+  .sv-thumb-frame::after, .sv-thumb-frame img, .sv-thumb-state .spinner-border,
+  .sv-thumb-overlay .spinner-border, .sv-gen-status .spinner-border, .btn .spinner-border { animation: none !important; }
+  .sv-branded-loader { animation: sv-loader-reveal 0s linear 180ms both; }
+  :where(.btn, .sv-icon-btn, .sv-side-link, .sv-brand) { transition: none; }
+  :where(.btn, .sv-icon-btn, .sv-side-link, .sv-brand):active { transform: none !important; }
+}

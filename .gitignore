@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+secrets/
+uploads/
+generated-images/
+generated/
+images/
+references/
+*.log
+.DS_Store
+.cache/
+# Temporary browser profile created while rendering project documents.
+.tmp-chrome-profile/
+# Office lock files are local editor artifacts.
+~$*.pptx

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScriptVision — AI Storyboard Comparison Report</title>
+<style>
+@page { size: A4 portrait; margin: 17mm 18mm 18mm; }
+* { box-sizing: border-box; }
+body { margin:0; color:#202638; font:10.25pt/1.48 "Aptos","Segoe UI",Arial,sans-serif; }
+.page { min-height:262mm; position:relative; page-break-after:always; padding-bottom:10mm; }
+.page:last-child { page-break-after:auto; }
+.running { display:flex; justify-content:space-between; border-bottom:1px solid #dfe3ed; padding-bottom:3mm; margin-bottom:7mm; color:#6358bf; text-transform:uppercase; letter-spacing:1.1px; font-size:7.5pt; font-weight:700; }
+h1 { color:#151b31; font-size:25pt; line-height:1.12; margin:0 0 2mm; letter-spacing:-.4px; }
+h2 { color:#222944; font-size:15pt; margin:6mm 0 2mm; line-height:1.2; }
+h3 { color:#242c49; font-size:11pt; margin:3mm 0 1mm; }
+p { margin:0 0 3mm; }
+.subtitle { color:#5e6678; font-size:12pt; margin-bottom:5mm; }
+.kicker { color:#6b61c9; text-transform:uppercase; letter-spacing:1.3px; font-weight:700; font-size:8pt; margin-bottom:2mm; }
+.abstract { border-left:3px solid #7569d6; padding:2mm 4mm; margin:4mm 0 5mm; background:#f7f6ff; }
+.facts { width:100%; border-collapse:collapse; margin:2mm 0 4mm; }
+.facts th,.facts td { text-align:left; padding:2mm 2.5mm; vertical-align:top; border-bottom:1px solid #e4e7ef; }
+.facts th { width:28%; color:#525c73; font-weight:600; }
+.prompt { border:1px solid #dfe3ed; background:#f8f9fc; border-radius:2mm; padding:3mm 4mm; font-size:9.2pt; }
+.note { color:#525d73; font-size:8.8pt; }
+.footer { position:absolute; bottom:0; left:0; right:0; border-top:1px solid #dfe3ed; padding-top:2mm; color:#7b8291; font-size:8pt; display:flex; justify-content:space-between; }
+table.results { width:100%; border-collapse:collapse; font-size:9pt; margin:3mm 0 4mm; }
+.results th { color:white; background:#272f50; text-align:left; padding:2.4mm 2.2mm; }
+.results td { border-bottom:1px solid #dfe3ed; padding:2.4mm 2.2mm; vertical-align:top; }
+.results tr:nth-child(even) td { background:#f7f8fb; }
+.observations { margin-top:3mm; }
+.observations p { margin-bottom:2.6mm; }
+.conclusion { background:#f3f2fc; border-left:3px solid #7569d6; padding:3mm 4mm; margin-top:4mm; }
+.evidence-grid { display:grid; grid-template-columns:1fr 1fr; gap:5mm 5mm; margin-top:4mm; }
+.evidence { border:1px solid #dfe3ed; padding:2.5mm; border-radius:2mm; break-inside:avoid; }
+.evidence img { display:block; width:100%; height:49mm; object-fit:contain; background:#171923; }
+.caption { font-size:8.6pt; line-height:1.35; padding-top:2mm; color:#535e72; }
+.caption b { color:#232b45; }
+.sources { font-size:8.3pt; color:#606a7e; margin-top:3mm; }
+@media screen { body { background:#eceef3; } .page { background:white; width:210mm; margin:10mm auto; padding:17mm 18mm 18mm; box-shadow:0 3px 18px #0002; } }
+</style>
+</head>
+<body>
+<section class="page">
+ <div class="running"><span>ScriptVision · Project Comparison</span><span>9 December 2026</span></div>
+ <div class="kicker">University project · comparative test report</div>
+ <h1>AI Storyboard Workflow Comparison</h1>
+ <p class="subtitle">ScriptVision, Boords, Claude, and ChatGPT</p>
+
+ <h2>Executive summary</h2>
+ <div class="abstract"><p>This report records one short storyboard task in four products. ScriptVision displayed three separate scene cards with images. Boords displayed three storyboard frames after the user manually entered the brief. Claude returned scene descriptions and image prompts but stated that it could not generate images in that chat interface. ChatGPT displayed one combined three-panel image, followed by an image-usage-limit notice.</p></div>
+ <p>The comparison focuses on what was visible in the tested workflows: scene breakdown, image output, and how each product organized the result. It is a small practical test, not a general model ranking.</p>
+
+ <h2>Test task</h2>
+ <p>The same short story and visual requirements were used: during a storm, Mira wears a mustard-yellow raincoat and carries a brass lantern; she crosses a red wooden bridge to help a fox, then reaches a cabin with a round blue window. The requested storyboard had three scenes, a cinematic look, and 16:9 framing.</p>
+ <table class="facts">
+  <tr><th>Products tested</th><td>ScriptVision, Boords, Claude, ChatGPT</td></tr>
+  <tr><th>Number of runs</th><td>One task per product (n=1 each)</td></tr>
+  <tr><th>Evidence</th><td>Application views and screenshots supplied for the tested workflows</td></tr>
+  <tr><th>Input method</th><td>ScriptVision used its project form and Auto Scenes. The prompt was entered manually in the other product interfaces, including the Boords Agent.</td></tr>
+ </table>
+ <div class="prompt"><b>Shared story brief:</b> Create a three-scene cinematic storyboard from the Mira-and-fox story. Keep Mira’s mustard-yellow raincoat and brass lantern, the red bridge, pine forest, and cabin with one round blue window consistent. Do not add characters. Use 16:9 framing and provide one image per scene where supported.</div>
+ <p class="note" style="margin-top:3mm">Because each product was used through its own interface, this is a matched-task workflow comparison, not a token-identical prompt or API benchmark.</p>
+ <div class="footer"><span>Script-to-storyboard comparison</span><span>1</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span>ScriptVision · Project Comparison</span><span>Observed Results</span></div>
+ <h2 style="margin-top:0">Results at a glance</h2>
+ <table class="results">
+  <thead><tr><th>Product</th><th>Scene result</th><th>Image result</th><th>Workflow observation</th></tr></thead>
+  <tbody>
+   <tr><td><b>ScriptVision</b></td><td>Three numbered scenes</td><td>Three separate image cards</td><td>Storyboard shows per-scene view, edit, regenerate, and download actions.</td></tr>
+   <tr><td><b>Boords</b></td><td>Three storyboard frames</td><td>Three image panels visible</td><td>User manually entered the prompt in Boords Agent; screenshot shows Cine HD styling and GPT Image 2.5 Flare selected.</td></tr>
+   <tr><td><b>Claude</b></td><td>Text response states it supplied three scene descriptions and prompts</td><td>No images from Claude visible</td><td>Claude said it could not generate images in that interface and provided prompts for use in an image generator.</td></tr>
+   <tr><td><b>ChatGPT</b></td><td>Three moments represented together</td><td>One combined three-panel image</td><td>After the image appeared, ChatGPT showed an image-generation usage-limit message with a reset time.</td></tr>
+  </tbody>
+ </table>
+
+ <h2>Interpretation</h2>
+ <div class="observations">
+  <p><b>ScriptVision:</b> The tested result was organized as separate scene records and images, making individual scene actions visible in the storyboard.</p>
+  <p><b>Boords:</b> The tested Agent workflow turned a manually entered brief into a three-frame storyboard with image panels. The user had to supply the prompt directly.</p>
+  <p><b>Claude:</b> In the tested chat interface, Claude helped with written scene breakdowns and image prompts, but did not produce images itself.</p>
+  <p><b>ChatGPT:</b> The screenshot shows a visually complete three-panel image in one composition. The later limit notice indicates that additional image generation was unavailable at that time for the account.</p>
+ </div>
+
+ <h2>Limitations</h2>
+ <p>Only one short task was tested per product. Screenshots do not establish output quality across other scripts, reliability, speed, cost, or consistent character identity over many scenes. ChatGPT’s model/version was not recorded. Product features and account limits may vary.</p>
+
+ <div class="conclusion"><b>Conclusion:</b> In this test, ScriptVision and Boords presented multi-scene storyboards as separate frames/cards. ChatGPT presented the three scenes in one combined image, while Claude provided text prompts only in the tested interface. These are observed workflow differences, not proof that one product is universally better.</div>
+ <div class="footer"><span>Script-to-storyboard comparison</span><span>2</span></div>
+</section>
+
+<section class="page">
+ <div class="running"><span>ScriptVision · Project Comparison</span><span>Screenshot Evidence</span></div>
+ <h2 style="margin-top:0">Evidence from the four tested workflows</h2>
+ <p class="note">Screenshots supplied for this comparison. Captions describe only what is visible in each capture.</p>
+ <div class="evidence-grid">
+  <figure class="evidence" style="margin:0"><img src="comparison-assets/scriptvision-test.png" alt="ScriptVision storyboard showing three separate scene cards with generated images"><figcaption class="caption"><b>ScriptVision.</b> Three separate numbered scene cards, each with an image and scene actions.</figcaption></figure>
+  <figure class="evidence" style="margin:0"><img src="comparison-assets/boords-live-storyboard.png" alt="Boords storyboard showing three image frames and Agent panel"><figcaption class="caption"><b>Boords.</b> Three storyboard frames and image panels; user supplied the prompt manually in the Agent chat.</figcaption></figure>
+  <figure class="evidence" style="margin:0"><img src="comparison-assets/claude-text-output.png" alt="Claude response with scene descriptions and image prompts"><figcaption class="caption"><b>Claude.</b> Response states that it cannot generate images in this interface and provides scene descriptions and prompts.</figcaption></figure>
+  <figure class="evidence" style="margin:0"><img src="comparison-assets/chatgpt-test.png" alt="ChatGPT three-panel storyboard image and usage limit message"><figcaption class="caption"><b>ChatGPT.</b> A three-panel image is visible, followed by a message that image generation is temporarily limited.</figcaption></figure>
+ </div>
+ <p class="sources" style="margin-top:5mm"><b>Source note:</b> This report is based on the local ScriptVision test view and the user-provided Boords, Claude, and ChatGPT screenshots. No additional product run was performed while preparing this report.</p>
+ <div class="footer"><span>Script-to-storyboard comparison</span><span>3</span></div>
+</section>
+</body>
+</html>
